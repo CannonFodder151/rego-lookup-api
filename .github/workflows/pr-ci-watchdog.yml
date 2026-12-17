@@ -1,17 +1,17 @@
 name: PR/CI Watchdog
 
-# AUT-962: On GitHub Actions failure, create issue with logs, assign owner,
+# On GitHub Actions failure, create issue with logs, assign owner,
 # wake agent, add postmortem template. Track MTTR.
-#
-# Uses workflow_run trigger to react to failures in watched workflows.
-# The watchdog script handles: log collection, GitHub issue creation,
-# Paperclip issue creation (agent wake), postmortem template, MTTR labels.
 
 on:
   workflow_run:
     workflows:
+      - "PR Checks"
       - "Build rego-lookup image (multi-arch) + auto-deploy hosted"
       - "Security — base image CVE scan (trivy)"
+      - "VIC motorcycle smoke"
+      - "automerge"
+      - "AUT-5336 proof (bot-opener)"
     types: [completed]
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
   watchdog:
     name: PR/CI Watchdog - ${{ github.event.workflow_run.name }}
     if: ${{ github.event.workflow_run.conclusion == 'failure' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, vm2]
     timeout-minutes: 15
     env:
       PAPERCLIP_API_URL: https://paperclip2.nathanmartina.com
