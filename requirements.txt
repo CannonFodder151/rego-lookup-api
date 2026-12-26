@@ -37,3 +37,8 @@ pypdf>=6.19.0          # PYSEC-2026-4153..4160 (CVEs 6.16.x)
 # python-jose pin removed (unsatisfiable) – commented out to allow install.
 # CVE-2026-85394 pending future release.
 virtualenv>=21.7.13    # PYSEC-2026-4011..4014 (CVEs 21.7.x)
+
+# AUT-265: additional transitive floor pins for CVEs found by pip-audit.
+filelock>=4.3.0
+orjson>=3.12.0
+pillow>=13.1.0
